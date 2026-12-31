@@ -1,0 +1,88 @@
+{% comment %}
+  Size slider: slide to a measurement and it names the size and links to it.
+  Without JavaScript every size is listed with its own link.
+{% endcomment %}
+{%- liquid
+  assign product = section.settings.product
+  assign bg = section.settings.background
+  assign on_black = bg | color_contrast: '#000000'
+  assign on_white = bg | color_contrast: '#ffffff'
+  assign ink = '#000000'
+  assign paper = '#ffffff'
+  if on_white > on_black
+    assign ink = '#ffffff'
+    assign paper = '#000000'
+  endif
+  assign low = section.blocks.first.settings.from
+  assign high = section.blocks.last.settings.to
+-%}
+{{ 'accessible-sections.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'accessible-sections.js' | asset_url }}" type="module"></script>
+<section class="acs acs-size" style="--acs-bg: {{ bg }}; --acs-ink: {{ ink }}; --acs-paper: {{ paper }};" aria-labelledby="AcsSize-{{ section.id }}">
+  <acs-size-slider class="acs-wrap" data-unit="{{ section.settings.unit_spoken | escape }}">
+    <h2 id="AcsSize-{{ section.id }}" class="acs-title">{{ section.settings.heading | escape }}</h2>
+    <div class="acs-size__tool" data-tool hidden>
+      <label for="AcsRange-{{ section.id }}">{{ section.settings.label | escape }}</label>
+      <p class="acs-size__number" aria-hidden="true"><span data-number>{{ section.settings.start }}</span> {{ section.settings.unit_short | escape }}</p>
+      <input id="AcsRange-{{ section.id }}" type="range" min="{{ low }}" max="{{ high }}" step="1" value="{{ section.settings.start }}">
+      <p class="acs-size__ends" aria-hidden="true"><span>{{ low }}</span><span>{{ high }}</span></p>
+    </div>
+    <ul class="acs-size__list" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign match = nil
+          if product != blank
+            for v in product.variants
+              if v.options contains block.settings.variant
+                if match == nil or match.available == false
+                  assign match = v
+                endif
+              endif
+            endfor
+          endif
+        -%}
+        <li data-size data-from="{{ block.settings.from }}" data-name="{{ block.settings.name | escape }}" {{ block.shopify_attributes }}>
+          <p><strong>{{ block.settings.name | escape }}</strong><br>{{ block.settings.text | escape }}</p>
+          {%- if match and match.available -%}
+            <a class="acs-button" href="{{ product.url }}?variant={{ match.id }}">{{ section.settings.button_label | escape }} {{ block.settings.name | escape }}, {{ match.price | money }}</a>
+          {%- elsif match -%}
+            <p class="acs-size__out">{{ section.settings.sold_out | escape }}</p>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </acs-size-slider>
+</section>
+
+{% schema %}
+{
+  "name": "Size slider",
+  "tag": "div",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Find the right size" },
+    { "type": "text", "id": "label", "label": "Slider label", "default": "Height in centimetres" },
+    { "type": "text", "id": "unit_short", "label": "Unit shown", "default": "cm" },
+    { "type": "text", "id": "unit_spoken", "label": "Unit read out loud", "default": "centimetres" },
+    { "type": "number", "id": "start", "label": "Measurement shown first", "default": 104 },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop" },
+    { "type": "text", "id": "sold_out", "label": "Sold out text", "default": "Sold out" },
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#ffc845", "info": "Text turns black or white, whichever is easier to read." }
+  ],
+  "blocks": [
+    {
+      "type": "size",
+      "name": "Size",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "Size M" },
+        { "type": "number", "id": "from", "label": "From", "default": 90, "info": "List sizes smallest first. Where two meet, the bigger one is chosen." },
+        { "type": "number", "id": "to", "label": "To", "default": 110 },
+        { "type": "text", "id": "variant", "label": "Option value on the product", "info": "Must match exactly." },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Size slider", "blocks": [ { "type": "size" } ] } ]
+}
+{% endschema %}

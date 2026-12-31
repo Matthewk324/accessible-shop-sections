@@ -1,0 +1,56 @@
+/* Accessible shop sections. Fonts come from your theme. */
+.acs { --line: color-mix(in srgb, currentColor 65%, transparent); box-sizing: border-box; padding-block: clamp(40px, 7vw, 80px); background: var(--acs-bg, #fff); color: var(--acs-ink, #1f1a17); line-height: 1.5; }
+.acs *, .acs *::before { box-sizing: border-box; }
+.acs [hidden] { display: none !important; }
+.acs-wrap { display: block; max-width: 1200px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); }
+.acs-title { margin: 0 0 24px; color: inherit; font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.1; overflow-wrap: anywhere; }
+.acs :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.acs svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.acs-button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 24px; border: 2px solid var(--acs-ink, #1f1a17); border-radius: 8px; background: var(--acs-ink, #1f1a17); color: var(--acs-paper, #fff); font-weight: 600; text-decoration: none; }
+.acs-button:hover { text-decoration: underline; }
+
+/* Size slider */
+.acs-size__tool { margin-bottom: 24px; }
+.acs-size__tool label { display: block; font-weight: 600; }
+.acs-size__number { margin: 8px 0; font-size: clamp(3.5rem, 12vw, 8rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.acs-size__number span { display: inline-block; }
+.acs-size input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 48px; margin: 0; background: none; cursor: pointer; }
+.acs-size input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--acs-ink); }
+.acs-size input::-moz-range-track { height: 6px; border-radius: 3px; background: var(--acs-ink); }
+.acs-size input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 44px; height: 44px; margin-top: -19px; border: 6px solid var(--acs-ink); border-radius: 50%; background: var(--acs-paper); }
+.acs-size input::-moz-range-thumb { box-sizing: border-box; width: 44px; height: 44px; border: 6px solid var(--acs-ink); border-radius: 50%; background: var(--acs-paper); }
+.acs-size__ends { display: flex; justify-content: space-between; margin: 0; }
+.acs-size__list { display: grid; gap: 20px; margin: 0; padding: 0; list-style: none; }
+.acs-size__list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.acs-size__list p { margin: 0; }
+.acs-size__list strong { font-size: 1.25rem; }
+.acs-size__out { font-weight: 600; }
+
+/* Photo strip */
+.acs-strip__head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 0 24px; }
+.acs-strip__nav { display: flex; gap: 8px; margin-bottom: 24px; }
+.acs-strip__nav button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 2px solid currentColor; border-radius: 8px; background: none; color: inherit; cursor: pointer; }
+.acs-strip__nav button[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+.acs-strip__row { display: flex; gap: 4px; margin: 0; padding: 0; overflow-x: auto; overscroll-behavior-x: contain; list-style: none; }
+.acs-strip__row li { flex: 0 0 min(70vw, 340px); }
+.acs-strip__row a { display: block; height: 100%; color: inherit; text-decoration: none; }
+.acs-strip__row a:focus-visible { outline-offset: -4px; }
+.acs-strip__photo { display: block; aspect-ratio: 4 / 5; background: #eee; }
+.acs-strip__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.acs-strip__name { display: block; padding: 14px 16px 18px; font-size: 1.125rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Questions list */
+.acs-questions details { border-bottom: 1px solid var(--line); }
+.acs-questions summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 56px; padding-block: 12px; font-size: 1.125rem; font-weight: 600; list-style: none; cursor: pointer; }
+.acs-questions summary::-webkit-details-marker { display: none; }
+.acs-questions details[open] .acs-questions__upright { display: none; }
+.acs-questions__answer { max-width: 65ch; padding-bottom: 20px; }
+.acs-questions__answer > * { margin-block: 0 12px; }
+
+/* Windows high contrast removes backgrounds, so draw the slider in system colours */
+@media (forced-colors: active) {
+  .acs-size input::-webkit-slider-runnable-track { background: CanvasText; }
+  .acs-size input::-webkit-slider-thumb { border-color: CanvasText; background: Canvas; }
+  .acs-size input::-moz-range-track { background: CanvasText; }
+  .acs-size input::-moz-range-thumb { border-color: CanvasText; background: Canvas; }
+}

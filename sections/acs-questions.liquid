@@ -1,0 +1,35 @@
+{% comment %} Questions list: uses the browser's own details element, so it needs no JavaScript. {% endcomment %}
+{{ 'accessible-sections.css' | asset_url | stylesheet_tag }}
+<section class="acs acs-questions" aria-labelledby="AcsQuestions-{{ section.id }}">
+  <div class="acs-wrap">
+    <h2 id="AcsQuestions-{{ section.id }}" class="acs-title">{{ section.settings.heading | escape }}</h2>
+    {%- for block in section.blocks -%}
+      <details {{ block.shopify_attributes }}>
+        <summary>{{ block.settings.question | escape }}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14"/><path class="acs-questions__upright" d="M10 3v14"/></svg></summary>
+        <div class="acs-questions__answer">{{ block.settings.answer }}</div>
+      </details>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Questions list",
+  "tag": "div",
+  "max_blocks": 20,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Common questions" }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "How long does delivery take?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Write your answer here.</p>" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Questions list", "blocks": [ { "type": "question" }, { "type": "question" } ] } ]
+}
+{% endschema %}
